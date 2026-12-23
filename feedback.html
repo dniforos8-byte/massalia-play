@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Massalia: playtest feedback</title>
+<style>
+:root{--ink:#2b2118;--soft:#6a5846;--paper:#f3ead8;--sheet:#fbf6ea;--line:#cdbb9c;--sea:#1f5f63;--sea-d:#174a4d;--tile:#a8431f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Georgia,'Times New Roman',serif}
+header img{display:block;width:100%;height:clamp(150px,26vw,300px);object-fit:cover}
+main{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 14px}
+.soft{color:var(--soft);font-size:16px}
+fieldset,.q{border:0;margin:0;padding:22px 0;border-top:1px solid var(--line);min-width:0}
+legend,.q>label{display:block;font-weight:bold;padding:0;margin:0 0 8px}
+legend{float:left;width:100%}
+.opts{clear:both}
+.hint{display:block;font-weight:normal;color:var(--soft);font-size:16px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.opts label:has(:checked){border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.opts input{accent-color:var(--sea);width:18px;height:18px;margin:0}
+.opts+input,.opts+textarea{margin-top:12px}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+button{font:inherit;font-weight:bold;min-height:52px;padding:12px 26px;border:0;border-radius:4px;background:var(--sea);color:#fff;cursor:pointer}
+button:hover{background:var(--sea-d)}
+#out{display:none;margin-top:24px}
+#out textarea{min-height:260px;font-size:16px}
+#say{margin:16px 0 0;font-weight:bold;min-height:1.5em}
+a{color:var(--sea)}
+</style>
+</head>
+<body>
+<header><img src="feedback.jpg" alt="Citizens walking the paved streets of Massalia"></header>
+<main>
+<h1>How was your city?</h1>
+<p>Thank you for playing. This takes about five minutes. Skip anything you like, and be blunt: the bad news is the useful part.</p>
+<p class="soft">Nothing is sent from this page. At the end you copy your answers and paste them in a message to whoever sent you the game. No game yet? <a href="./">Play it here</a>, on a computer.</p>
+
+<form id="f" autocomplete="off">
+<div class="q"><label for="name">Your name</label><input type="text" id="name" name="Name"></div>
+
+<fieldset><legend>Which cities did you play?</legend><div class="opts" data-q="Cities played">
+<label><input type="checkbox" name="Cities played" value="Phocaea">Phocaea</label><label><input type="checkbox" name="Cities played" value="Massalia">Massalia</label><label><input type="checkbox" name="Cities played" value="Syracuse">Syracuse</label><label><input type="checkbox" name="Cities played" value="Athens">Athens</label><label><input type="checkbox" name="Cities played" value="Carthage">Carthage</label></div></fieldset>
+
+<fieldset><legend>How long did you play, all together?</legend><div class="opts">
+<label><input type="radio" name="Time played" value="Under 30 minutes">Under 30 minutes</label><label><input type="radio" name="Time played" value="30 to 60 minutes">30 to 60 minutes</label><label><input type="radio" name="Time played" value="1 to 2 hours">1 to 2 hours</label><label><input type="radio" name="Time played" value="2 to 5 hours">2 to 5 hours</label><label><input type="radio" name="Time played" value="5 to 10 hours">5 to 10 hours</label><label><input type="radio" name="Time played" value="More than 10 hours">More than 10 hours</label></div></fieldset>
+
+<div class="q"><label for="end">Where did you stop, and why?<span class="hint">If you finished a city, say which one and about how many hours it took.</span></label><textarea id="end" name="Where I stopped and why"></textarea></div>
+
+<fieldset><legend>In the first ten minutes, did you know what to do?</legend><div class="opts">
+<label><input type="radio" name="First ten minutes" value="Yes">Yes</label><label><input type="radio" name="First ten minutes" value="Mostly">Mostly</label><label><input type="radio" name="First ten minutes" value="No">No</label></div></fieldset>
+
+<div class="q"><label for="stuck">What confused you, or where did you get stuck?</label><textarea id="stuck" name="Confused or stuck"></textarea></div>
+<div class="q"><label for="bored">When did you get bored?</label><textarea id="bored" name="Bored"></textarea></div>
+<div class="q"><label for="best">What was the best moment?</label><textarea id="best" name="Best moment"></textarea></div>
+
+<fieldset><legend>The event cards you read were</legend><div class="opts">
+<label><input type="radio" name="Event cards" value="Too long">Too long</label><label><input type="radio" name="Event cards" value="About right">About right</label><label><input type="radio" name="Event cards" value="Too short">Too short</label><label><input type="radio" name="Event cards" value="I skipped most of them">I skipped most of them</label></div></fieldset>
+
+<fieldset><legend>The game was</legend><div class="opts">
+<label><input type="radio" name="Difficulty felt" value="Too easy">Too easy</label><label><input type="radio" name="Difficulty felt" value="About right">About right</label><label><input type="radio" name="Difficulty felt" value="Too hard">Too hard</label></div></fieldset>
+
+<div class="q"><label for="broke">Did anything break or look wrong?<span class="hint">What you were doing, and the city and year if you remember. If the game stopped with a report, paste it here.</span></label><textarea id="broke" name="Broken or wrong"></textarea></div>
+
+<fieldset><legend>Would you buy it for $13.99?</legend><div class="opts">
+<label><input type="radio" name="Buy at $13.99" value="Yes">Yes</label><label><input type="radio" name="Buy at $13.99" value="Maybe">Maybe</label><label><input type="radio" name="Buy at $13.99" value="No">No</label></div><textarea name="Why" aria-label="Why, or why not?" placeholder="Why, or why not?"></textarea></fieldset>
+
+<div class="q"><label for="else">Anything else?</label><textarea id="else" name="Anything else"></textarea></div>
+
+<div class="q"><p class="soft" id="cities"></p>
+<button type="submit">Copy my answers</button>
+<p id="say" role="status"></p>
+<div id="out"><label for="text">Your answers</label><textarea id="text" readonly></textarea></div></div>
+</form>
+</main>
+<script>
+const DRAFT='massalia-feedback-draft',f=document.getElementById('f'),say=document.getElementById('say');
+const START={phocaea:['Phocaea',-650],massalia:['Massalia',-600],syracuse:['Syracuse',-734],athens:['Athens',-760],carthage:['Carthage',-814]};
+// Saved cities in this browser: the city, the year reached and the difficulty, read and never written.
+function saved(){const r=[];for(const id in START){try{const k='marseille-v2-save-'+id,raw=localStorage.getItem(k)||localStorage.getItem(k+'-backup');if(!raw)continue;const c=JSON.parse(raw).city,y=(c.calendar&&typeof c.calendar.startYear==='number'?c.calendar.startYear:START[id][1])+c.yearsRun;if(!Number.isFinite(y))continue;r.push(START[id][0]+', '+(y<0?-y+' BC':y===0?'1 BC':'AD '+y)+(typeof c.difficulty==='string'?', '+c.difficulty[0].toUpperCase()+c.difficulty.slice(1):''))}catch(e){}}return r}
+function answers(){const m=new Map();for(const[k,v]of new FormData(f)){const t=String(v).trim();if(t)m.set(k,m.has(k)?m.get(k)+', '+t:t)}return m}
+function text(){const l=['MASSALIA PLAYTEST',''];for(const[k,v]of answers())l.push(k+': '+v,'');const s=saved();if(s.length)l.push('Saved cities: '+s.join('; '));return l.join('\n').trim()}
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'[]');for(const[k,v]of d)for(const e of f.elements)if(e.name===k){if(e.type==='radio'||e.type==='checkbox'){if(e.value===v)e.checked=true}else e.value=v}}catch(e){}
+f.addEventListener('input',()=>{try{localStorage.setItem(DRAFT,JSON.stringify([...new FormData(f)]))}catch(e){}});
+const s=saved();document.getElementById('cities').textContent=s.length?'Your saved cities will be added to your answers: '+s.join('; ')+'.':'';
+f.addEventListener('submit',async ev=>{ev.preventDefault();if(!answers().size){say.textContent='Nothing to copy yet. Answer at least one question.';return}
+const t=text(),box=document.getElementById('text');box.value=t;document.getElementById('out').style.display='block';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){box.focus();box.select();try{ok=document.execCommand('copy')}catch(e2){}}
+say.textContent=ok?'Copied. Now paste it in a message to whoever sent you the game.':'Your browser would not copy it. Select the text below, copy it, and paste it in a message to whoever sent you the game.';});
+</script>
+</body>
+</html>
